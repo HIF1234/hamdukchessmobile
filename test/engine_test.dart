@@ -74,6 +74,25 @@ void main() {
       final depths = {for (var i = 0; i < 100; i++) b.pickDepth()};
       expect(depths, {4, 5, 6});
     });
+
+    test('calibrated mode: low temperature plays the best move, high spreads out, config parses', () {
+      final sharpStyle = BotStyle.fromConfig({
+        'depthMin': 1, 'depthMax': 1, 'blunderRate': 0, 'randomness': 0, 'movetimeMs': 5000,
+        'pool': 40, 'temperature': 1, 'nodes': 1000,
+      });
+      expect((sharpStyle.pool, sharpStyle.temperature, sharpStyle.nodes), (40, 1.0, 1000));
+      final sharp = BotBrain(sharpStyle, Random(1));
+      for (var i = 0; i < 50; i++) {
+        expect(sharp.pickFromPvs(lines), 'e2e4');
+      }
+      final loose = BotBrain(
+          BotStyle.fromConfig({'depthMin': 1, 'depthMax': 1, 'blunderRate': 0, 'randomness': 0, 'movetimeMs': 5000, 'temperature': 400}),
+          Random(1));
+      final seen = {for (var i = 0; i < 200; i++) loose.pickFromPvs(lines)};
+      expect(seen, containsAll(['e2e4', 'd2d4', 'a2a3']));
+      // Old configs (no temperature) keep the old rule.
+      expect(BotStyle.fromConfig({'depthMin': 1, 'depthMax': 2, 'blunderRate': 0.1, 'randomness': 0.2, 'movetimeMs': 300}).temperature, isNull);
+    });
   });
 }
 

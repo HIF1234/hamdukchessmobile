@@ -52,6 +52,7 @@ class UciEngine {
     required int depth,
     required int movetimeMs,
     int multiPv = 3,
+    int? nodes,
   }) async {
     if (_search != null) throw StateError('A search is already running');
     _pvs.clear();
@@ -63,7 +64,8 @@ class UciEngine {
     _send('ucinewgame');
     _send('setoption name MultiPV value $multiPv');
     _send('position fen $fen');
-    _send('go depth $depth movetime $movetimeMs');
+    // A node budget plays the same strength on every phone; slow phones just think longer.
+    _send(nodes != null ? 'go nodes $nodes movetime $movetimeMs' : 'go depth $depth movetime $movetimeMs');
     return c.future;
   }
 
