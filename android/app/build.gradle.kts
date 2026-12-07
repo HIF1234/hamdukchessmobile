@@ -23,7 +23,8 @@ if (hasReleaseSigning) {
 
 android {
     namespace = "ng.com.hamduk.chess"
-    compileSdk = flutter.compileSdkVersion
+    // receive_sharing_intent 1.9 needs 37; Flutter 3.47 still defaults to 36.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

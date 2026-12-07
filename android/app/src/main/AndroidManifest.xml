@@ -44,7 +44,7 @@
                 <data android:scheme="https" android:host="play.chess.hamduk.com.ng" android:pathPrefix="/auth/callback" />
             </intent-filter>
             <!-- "Import a game": a .pgn shared from WhatsApp etc. lands here. No storage
-                 permission needed -- the sending app grants read access to this one content://
+                 permission needed; the sending app grants read access to this one content://
                  URI as part of the share Intent itself; broad storage access isn't required.
                  .pgn has no registered MIME type, so apps send it as whichever generic type
                  they guess (observed: text/plain or application/octet-stream); both are
